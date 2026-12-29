@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings · Benefix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0B2545; --navy-mid:#133A63; --navy-accent:#1D4E89;
+  --bg:#F5F6F8; --surface:#FFFFFF; --border:#E5E7EB; --border-light:#F1F5F9;
+  --text:#111827; --muted:#6B7280; --subtle:#9CA3AF;
+  --danger:#B91C1C; --danger-bg:#FEF2F2; --danger-border:#FECACA; --icon-bg:#F1F5F9;
+  --teal:#078C9C; --teal-bg:#E8F5F7;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;background:#E5E7EB;color:var(--text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:96px;position:relative}
+
+.top-bar{
+  position:sticky;top:0;z-index:40;
+  height:calc(50px + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 8px 0 8px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#FFFFFF;border-bottom:1px solid #E5E7EB;
+}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--navy-deep);text-decoration:none;display:flex;align-items:center}
+.brand svg{display:block}
+.bell{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy-deep);text-decoration:none;background:none;border:none;cursor:pointer;transition:background .12s ease}
+.bell:active{background:var(--icon-bg)}
+.bell svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.content{padding:14px 16px 0}
+.page-title{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 10px}
+.page-title h1{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--navy-deep)}
+.page-title span{font-size:11px;font-weight:600;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px}
+.label{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.about-line{font-size:12px;font-weight:500;color:var(--muted);line-height:1.55;padding:7px 0;border-bottom:1px solid var(--border-light)}
+.about-line:last-child{border-bottom:0}
+.about-line b{color:var(--text);font-weight:700}
+
+.srow{display:flex;align-items:center;gap:11px;width:100%;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--border-light);cursor:pointer;font-family:inherit;text-align:left;text-decoration:none;color:var(--text)}
+.srow:last-child{border-bottom:0}
+.srow:active{background:#FAFBFC}
+.t-ic{width:36px;height:36px;border-radius:9px;background:var(--icon-bg);color:var(--navy-deep);border:1px solid rgba(11,37,69,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-ic.danger{background:var(--danger-bg);color:var(--danger)}
+.t-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.srow-main{flex:1;min-width:0}
+.srow-title{display:block;font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.srow-sub{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.srow.danger .srow-title{color:var(--danger)}
+.chev{width:16px;height:16px;stroke:var(--subtle);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.switch{position:relative;display:inline-block;width:44px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.sl{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.2s;cursor:pointer;display:block}
+.sl:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .sl{background:var(--navy-deep)}
+.switch input:checked + .sl:before{transform:translateX(18px)}
+.switch input:focus-visible + .sl{outline:2px solid var(--navy-accent);outline-offset:2px}
+
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(320px,86%);background:var(--surface);border-radius:14px;padding:18px 16px;z-index:70;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 20px 50px rgba(11,37,69,.3)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.m-title{font-size:14.5px;font-weight:800;color:var(--navy-deep);margin-bottom:6px}
+.modal p{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.5}
+.m-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+
+.backdrop{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.backdrop.on{opacity:1;pointer-events:auto}
+
+.btn{width:100%;height:46px;border-radius:12px;border:none;background:var(--navy-deep);color:#fff;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity .15s,transform .12s;box-shadow:0 2px 8px rgba(11,37,69,.25)}
+.btn:active{transform:scale(.985)}
+.btn.line{background:var(--surface);color:var(--navy-deep);border:1px solid var(--border);box-shadow:none}
+.btn.danger{background:var(--danger);box-shadow:0 2px 8px rgba(185,28,28,.25)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,8px);background:var(--navy-deep);color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:0 8px 20px rgba(11,37,69,.35);max-width:85%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--navy-accent);outline-offset:2px}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:62px;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:50;
+}
+.nav-item{
+  border:none;background:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:11px;font-weight:500;color:var(--muted);
+  cursor:pointer;position:relative;text-decoration:none;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--navy-deep);font-weight:700}
+.nav-item.active::before{
+  content:"";position:absolute;top:0;width:32px;height:2.5px;
+  border-radius:0 0 2px 2px;background:var(--navy-deep);
+}
+.offline{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;background:var(--bg);font-weight:700;color:var(--navy-deep)}
+.offline[hidden]{display:none}
+.o-box{max-width:280px}
+.o-ic{width:56px;height:56px;border-radius:16px;background:var(--icon-bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--navy-deep)}
+.o-ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.o-box b{display:block;font-size:15px;font-weight:800;color:var(--navy-deep)}
+.o-box p{font-size:12px;font-weight:500;color:var(--muted);margin:6px 0 16px;line-height:1.5}
+.o-box .btn{height:42px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="top-bar">
+    <a class="bell" href="home.html" aria-label="Back to home">
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </a>
+    <span></span>
+  </header>
+
+  <main class="content">
+    <div class="page-title"><h1>Settings</h1><span>All data stays on this device</span></div>
+
+    <section class="card" aria-label="Preferences">
+      <div class="label">Preferences</div>
+      <div class="srow" style="cursor:default">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="srow-main"><span class="srow-title">Hide balance</span><span class="srow-sub">Show amounts as dots on Home and Wallet</span></span>
+        <label class="switch"><input type="checkbox" id="hideBal"><span class="sl"></span></label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Data">
+      <div class="label">Data</div>
+      <button class="srow" id="exportBtn">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>
+        <span class="srow-main"><span class="srow-title">Export data (CSV)</span><span class="srow-sub">Download every record as a spreadsheet file</span></span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button class="srow" id="restoreBtn">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5 5-5-5"/><path d="M12 3v10"/></svg></span>
+        <span class="srow-main"><span class="srow-title">Restore data (CSV)</span><span class="srow-sub">Import a previously exported Benefix file</span></span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <input type="file" id="restoreFile" accept=".csv,text/csv" hidden>
+      <button class="srow danger" id="deleteBtn">
+        <span class="t-ic danger"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span>
+        <span class="srow-main"><span class="srow-title">Delete all my data</span><span class="srow-sub">Removes every record stored on this device</span></span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </section>
+
+    <section class="card" aria-label="About">
+      <div class="label">About</div>
+      <div style="margin-top:4px">
+        <div class="about-line"><b>Benefix 1.0.0</b> — daily money tracker. Use Settings to export a backup file and restore it on any device.</div>
+        <div class="about-line">Benefix is a record keeper. It does not lend, hold or transfer money.</div>
+        <div class="about-line">All your data is stored only on this device (browser storage). Nothing is sent to any server. Clearing the app or browser data erases your records.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a class="nav-item" href="home.html" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a class="nav-item" href="expenses.html" aria-label="Expenses">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="5" y1="21" x2="5" y2="10"/><line x1="9" y1="21" x2="9" y2="10"/><line x1="15" y1="21" x2="15" y2="10"/><line x1="19" y1="21" x2="19" y2="10"/><polygon points="12 2 20 7 4 7 12 2"/></svg>
+    </a>
+    <a class="nav-item" href="wallet.html" aria-label="Wallet">
+      <svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+    </a>
+    <a class="nav-item" href="dues.html" aria-label="Dues">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
+  </nav>
+
+</div>
+
+<div class="offline" id="offline" role="alert">
+  <div class="o-box">
+    <span class="o-ic"><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="m2 2 20 20"/></svg></span>
+    <b>No internet connection</b>
+    <p>Check your connection and try again. Your data is stored safely on this device.</p>
+    <button class="btn" id="oReload">Reload</button>
+  </div>
+</div>
+<script>if(navigator.onLine)document.getElementById('offline').hidden=true;</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="modal" id="mConfirm" role="dialog" aria-modal="true" aria-labelledby="mcTitle">
+  <div class="m-title" id="mcTitle">Delete all my data?</div>
+  <p id="mcText">This removes every transaction, due record and setting stored on this device. This cannot be undone.</p>
+  <div class="m-actions">
+    <button class="btn line" data-close>Cancel</button>
+    <button class="btn danger" id="mcYes">Delete all</button>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script>
+(function(){
+"use strict";
+var B=window.Benefix,$=function(id){return document.getElementById(id)};
+
+/* hide balance preference */
+$('hideBal').checked=B.getSetting('hideBalance',false);
+$('hideBal').addEventListener('change',function(){
+  B.setSetting('hideBalance',this.checked);
+  toast(this.checked?'Balance hidden':'Balance visible');
+});
+
+/* export */
+$('exportBtn').addEventListener('click',function(){
+  B.exportCSV();
+  toast('CSV downloaded');
+});
+
+/* restore */
+var pendingRestore=null,confirmMode='wipe';
+$('restoreBtn').addEventListener('click',function(){
+  $('restoreFile').click();
+});
+$('restoreFile').addEventListener('change',function(){
+  var f=this.files[0];
+  this.value='';
+  if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var res=B.restoreCSV(String(rd.result));
+    if(res.error){toast(res.error);return}
+    pendingRestore=res;
+    confirmMode='restore';
+    $('mcYes').textContent='Restore';
+    $('mcYes').classList.remove('danger');
+    $('mcTitle').textContent='Restore data?';
+    $('mcText').textContent='This replaces everything currently on this device with '+res.txns.length+' transaction(s), '+res.people.length+' people and '+res.dues.length+' due entr'+(res.dues.length===1?'y':'ies')+(res.skipped?' ('+res.skipped+' line(s) skipped)':'')+'. This cannot be undone.';
+    openModal();
+  };
+  rd.readAsText(f,'utf-8');
+});
+
+/* delete all */
+$('deleteBtn').addEventListener('click',function(){
+  confirmMode='wipe';
+  $('mcYes').textContent='Delete all';
+  $('mcYes').classList.add('danger');
+  $('mcTitle').textContent='Delete all my data?';
+  $('mcText').textContent='This removes every transaction, due record and setting stored on this device. This cannot be undone.';
+  openModal();
+});
+$('mcYes').addEventListener('click',function(){
+  if(confirmMode==='restore'&&pendingRestore){
+    B.replaceAll(pendingRestore);
+    pendingRestore=null;
+    closeModal();
+    toast('Data restored');
+  }else{
+    B.deleteAll();
+    closeModal();
+    $('hideBal').checked=false;
+    toast('All data deleted');
+  }
+});
+
+/* modal helpers */
+function openModal(){$('mConfirm').classList.add('on');$('backdrop').classList.add('on')}
+function closeModal(){$('mConfirm').classList.remove('on');$('backdrop').classList.remove('on')}
+$('backdrop').addEventListener('click',closeModal);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeModal)});
+
+/* toast */
+var toastT;
+function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){$('toast').classList.remove('on')},2200)}
+
+/* offline page with reload */
+function net(){$('offline').hidden=navigator.onLine}
+window.addEventListener('online',net);window.addEventListener('offline',net);
+window.addEventListener('load',net);window.addEventListener('focus',net);
+$('oReload').addEventListener('click',function(){location.reload()});
+net();
+})();
+</script>
+</body>
+</html>

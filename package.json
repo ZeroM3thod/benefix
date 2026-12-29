@@ -1,0 +1,15 @@
+{
+  "name": "benefix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Benefix — daily money tracker. Node server + pages; all data in the device's localStorage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}

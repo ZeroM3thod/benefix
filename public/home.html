@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · Benefix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0B2545; --navy-mid:#133A63; --navy-accent:#1D4E89;
+  --bg:#F5F6F8; --surface:#FFFFFF; --border:#E5E7EB; --border-light:#F1F5F9;
+  --text:#111827; --muted:#6B7280; --subtle:#9CA3AF;
+  --danger:#B91C1C; --danger-bg:#FEF2F2; --danger-border:#FECACA; --icon-bg:#F1F5F9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;background:#E5E7EB;color:var(--text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:84px;position:relative}
+
+.top-bar{
+  position:sticky;top:0;z-index:40;
+  height:calc(50px + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 12px 0 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#FFFFFF;border-bottom:1px solid #E5E7EB;
+}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--navy-deep);text-decoration:none}
+.bell{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy-deep);text-decoration:none;transition:background .12s ease}
+.bell:active{background:var(--icon-bg)}
+.bell svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.content{padding:14px 16px 0}
+
+/* Balance */
+.balance{
+  background:linear-gradient(155deg,#091E38 0%,#0B2545 52%,#164270 100%);
+  border-radius:14px;padding:18px 16px 16px;color:#fff;margin-bottom:10px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 10px 24px -12px rgba(11,37,69,.42),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.b-label{font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.68)}
+.b-total{font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-top:6px}
+.split{display:flex;height:4px;gap:3px;margin-top:16px}
+.split i{display:block;height:100%;border-radius:999px}
+.split .w{background:#FFFFFF}
+.split .f{background:rgba(255,255,255,.28)}
+.split-cap{display:flex;justify-content:space-between;margin-top:9px;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.68)}
+.split-cap b{color:#fff;font-weight:700;margin-left:5px}
+
+.b-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.b-btn{
+  height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
+  transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.b-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.b-btn:active{transform:scale(.98)}
+.b-btn.fill{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);
+  color:var(--navy-deep);
+  box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 1px 0 #FFFFFF;
+}
+.b-btn.line{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.26);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Income */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 15px;margin-bottom:10px}
+.label{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.inc-total{font-size:25px;font-weight:800;color:var(--navy-deep);letter-spacing:-.02em;margin-top:4px;line-height:1.12}
+.inc-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.inc-cols div{border-top:2.5px solid var(--c);padding-top:8px}
+.inc-cols span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.inc-cols b{display:block;font-size:13.5px;font-weight:700;margin-top:3px;color:var(--text)}
+
+/* Tiles (profile1.html icon-box style) */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.tile{
+  display:flex;align-items:center;gap:11px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:11px 12px;
+  text-decoration:none;color:var(--text);
+  box-shadow:0 1px 2px rgba(15,23,42,.03);
+  transition:border-color .15s ease,background-color .12s ease,transform .12s ease;
+}
+.tile b{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.t-ic{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--icon-bg);color:var(--navy-deep);
+  border:1px solid rgba(11,37,69,.06);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.t-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile:active{background:#F8FAFC;border-color:#CBD5E1;transform:scale(.985)}
+
+/* Income chart */
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end}
+.chart-head .big{font-size:21px;font-weight:800;color:var(--navy-deep);letter-spacing:-.02em;margin-top:3px;line-height:1.12}
+.chart-head .when{font-size:11.5px;font-weight:600;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:9px;height:114px;margin-top:16px;padding-bottom:1px;border-bottom:1px solid var(--border)}
+.bar-col{flex:1;height:100%;display:flex;align-items:flex-end;border:0;background:transparent;padding:0;cursor:pointer;font-family:inherit}
+.bar-col i{display:block;width:100%;border-radius:5px 5px 0 0;background:rgba(29,78,137,.2);transition:background .2s,height .35s ease}
+.bar-col.on i{background:var(--navy-deep)}
+.months{display:flex;gap:9px;margin-top:7px}
+.months span{flex:1;text-align:center;font-size:10.5px;font-weight:600;color:var(--subtle)}
+.months span.on{color:var(--navy-deep);font-weight:700}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--navy-accent);outline-offset:2px}
+
+/* Bottom Navigation (matched to profile1.html) */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:62px;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:50;
+}
+.nav-item{
+  border:none;background:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:11px;font-weight:500;color:var(--muted);
+  cursor:pointer;position:relative;text-decoration:none;
+}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--navy-deep);font-weight:700}
+.nav-item.active::before{
+  content:"";position:absolute;top:0;width:32px;height:2.5px;
+  border-radius:0 0 2px 2px;background:var(--navy-deep);
+}
+.offline{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;background:var(--bg);font-weight:700;color:var(--navy-deep)}
+.offline[hidden]{display:none}
+.o-box{max-width:280px}
+.o-ic{width:56px;height:56px;border-radius:16px;background:var(--icon-bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--navy-deep)}
+.o-ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.o-box b{display:block;font-size:15px;font-weight:800;color:var(--navy-deep)}
+.o-box p{font-size:12px;font-weight:500;color:var(--muted);margin:6px 0 16px;line-height:1.5}
+.o-box .btn{height:42px;font-size:13px}
+.b-empty{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);margin-top:8px;line-height:1.4}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center}
+.brand svg{display:block}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="top-bar">
+    <a class="brand" href="home.html" aria-label="Benefix home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24 36 652 198" width="92" height="28" role="img" aria-label="Benefix">
+<path fill="#0B2C5A" fill-rule="evenodd" d="M28 112H74Q106 112 106 138Q106 155 93 162Q110 169 110 188Q110 216 75 216H28ZM54 132V153H70Q81 153 81 142.5T70 132ZM54 173V196H72Q84 196 84 184.5T72 173ZM122 112H192V134H148V153H187V174H148V194H193V216H122ZM206 112H233L265 168V112H290V216H264L231 159V216H206ZM304 112H374V134H330V153H369V174H330V194H375V216H304Z"/>
+<path fill="#078C9C" d="M388 112H455V134H414V155H449V177H414V216H388ZM465 112H492V216H465Z"/>
+<path fill="#0B2C5A" d="M498 230C545 164 600 98 662 64C625 112 587 170 546 230ZM545 164L574 135L646 230H603Z"/>
+<path fill="#078C9C" d="M490 91L524 93L539 112C571 68 618 38 672 41C622 55 576 92 538 142Z"/>
+<circle fill="#078C9C" cx="545" cy="60" r="19"/>
+</svg></a>
+    <a class="bell" href="settings.html" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </a>
+  </header>
+
+  <main class="content">
+
+    <section class="balance" aria-label="Total balance">
+      <div class="b-label">Total balance</div>
+      <div class="b-total" id="bTotal">0</div>
+        <div class="b-empty" id="bEmpty" hidden>Add money or your first expense to start</div>
+      <div class="split" aria-hidden="true"><i class="w" id="splitW"></i><i class="f" id="splitF"></i></div>
+      <div class="split-cap"><span>Money in<b id="bIn">0</b></span><span>Money out<b id="bOut">0</b></span></div>
+      <div class="b-actions">
+        <a class="b-btn fill" href="wallet.html?add=money">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>
+          <span>Add money</span>
+        </a>
+        <a class="b-btn line" href="expenses.html?add=expense">
+          <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          <span>Add expense</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Spent this month">
+      <div class="label">Spent this month</div>
+      <div class="inc-total" id="incTotal">0</div>
+      <div class="inc-cols">
+        <div style="--c:#0B2545"><span>Food</span><b id="catFood">0</b></div>
+        <div style="--c:#1D4E89"><span>Transport</span><b id="catTransport">0</b></div>
+        <div style="--c:#9CA3AF"><span>Bills and other</span><b id="catOther">0</b></div>
+      </div>
+    </section>
+
+    <nav class="tiles" aria-label="Explore">
+      <a class="tile" href="wallet.html">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+        <b>History</b>
+      </a>
+      <a class="tile" href="expenses.html">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M8 8h2M8 12h2M8 16h2M3 21h18"/></svg></span>
+        <b>Categories</b>
+      </a>
+      <a class="tile" href="expenses.html">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <b>Budget</b>
+      </a>
+      <a class="tile" href="#" id="exportTile">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 9.17l4.24-4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <b>Export</b>
+      </a>
+    </nav>
+
+    <section class="card" aria-label="Spending summary chart">
+      <div class="chart-head">
+        <div>
+          <div class="label">Spending summary</div>
+          <div class="big" id="cVal">0</div>
+        </div>
+        <span class="when" id="cWhen"></span>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="months" id="months"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a class="nav-item active" href="home.html" aria-current="page" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a class="nav-item" href="expenses.html" aria-label="Expenses">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="5" y1="21" x2="5" y2="10"/><line x1="9" y1="21" x2="9" y2="10"/><line x1="15" y1="21" x2="15" y2="10"/><line x1="19" y1="21" x2="19" y2="10"/><polygon points="12 2 20 7 4 7 12 2"/></svg>
+    </a>
+    <a class="nav-item" href="wallet.html" aria-label="Wallet">
+      <svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+    </a>
+    <a class="nav-item" href="dues.html" aria-label="Dues">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
+  </nav>
+
+</div>
+
+<div class="offline" id="offline" role="alert">
+  <div class="o-box">
+    <span class="o-ic"><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="m2 2 20 20"/></svg></span>
+    <b>No internet connection</b>
+    <p>Check your connection and try again. Your data is stored safely on this device.</p>
+    <button class="btn" id="oReload">Reload</button>
+  </div>
+</div>
+<script>if(navigator.onLine)document.getElementById('offline').hidden=true;</script>
+
+<script src="js/store.js"></script>
+<script>
+(function(){
+"use strict";
+var B=window.Benefix,$=function(id){return document.getElementById(id)};
+
+function paint(){
+  var t=new Date(),y=t.getFullYear(),m=t.getMonth();
+  var hide=B.getSetting('hideBalance',false);
+  $('bTotal').textContent=hide?'\u09F3 \u2022\u2022\u2022\u2022\u2022\u2022':B.fmt(B.balance());
+  $('bEmpty').hidden=B.listTxns().length>0||B.listDues().length>0;
+  var mt=B.monthTotals(y,m),tot=mt.in_+mt.out;
+  var wp=tot?mt.in_/tot*100:50;
+  $('splitW').style.width='calc('+wp+'% - 1.5px)';
+  $('splitF').style.width='calc('+(100-wp)+'% - 1.5px)';
+  $('bIn').textContent=B.fmt(mt.in_);
+  $('bOut').textContent=B.fmt(mt.out);
+  var cats=B.spentByCategory(y,m);
+  $('incTotal').textContent=B.fmt(cats.total);
+  $('catFood').textContent=B.fmt(cats.Food);
+  $('catTransport').textContent=B.fmt(cats.Transport);
+  $('catOther').textContent=B.fmt(cats.other);
+
+  var hist=B.monthlySpending(6),max=0;
+  hist.forEach(function(h){if(h.value>max)max=h.value});
+  if(!max)max=1;
+  var barsEl=$('bars'),monthsEl=$('months');
+  barsEl.innerHTML=hist.map(function(h,i){
+    return '<button type="button" class="bar-col" data-i="'+i+'" aria-label="'+B.esc(h.full)+' '+B.fmt(h.value)+'"><i style="height:'+Math.max(4,h.value/max*100)+'%"></i></button>';
+  }).join('');
+  monthsEl.innerHTML=hist.map(function(h){return '<span>'+h.label+'</span>'}).join('');
+  function select(i){
+    barsEl.querySelectorAll('.bar-col').forEach(function(b,k){b.classList.toggle('on',k===i)});
+    monthsEl.querySelectorAll('span').forEach(function(s,k){s.classList.toggle('on',k===i)});
+    $('cVal').textContent=B.fmt(hist[i].value);
+    $('cWhen').textContent=hist[i].full;
+  }
+  barsEl.onclick=function(e){var b=e.target.closest('.bar-col');if(b)select(Number(b.getAttribute('data-i')))};
+  select(hist.length-1);
+}
+paint();
+window.addEventListener('pageshow',paint);
+
+$('exportTile').addEventListener('click',function(e){
+  e.preventDefault();
+  B.exportCSV();
+});
+
+/* offline page with reload button */
+function net(){$('offline').hidden=navigator.onLine}
+window.addEventListener('online',net);window.addEventListener('offline',net);
+window.addEventListener('load',net);window.addEventListener('focus',net);
+$('oReload').addEventListener('click',function(){location.reload()});
+net();
+})();
+</script>
+</body>
+</html>
