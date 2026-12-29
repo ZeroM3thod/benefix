@@ -26,10 +26,10 @@ var MIME={
   ".webmanifest":"application/manifest+json"
 };
 
-/* pretty routes → files (the pages also work directly as /home.html etc.) */
+/* pretty routes → files (the pages also work directly as /index.html etc.) */
 var ROUTES={
-  "/":"home.html",
-  "/home":"home.html",
+  "/":"index.html",
+  "/home":"index.html",
   "/expenses":"expenses.html",
   "/wallet":"wallet.html",
   "/dues":"dues.html",

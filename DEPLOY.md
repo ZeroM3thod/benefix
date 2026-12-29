@@ -34,8 +34,8 @@ Works exactly as-is, with the pretty routes (`/`, `/expenses`, `/wallet`, `/dues
 ## Option B — Static hosting (Netlify / Cloudflare Pages / Vercel / GitHub Pages)
 
 Since everything runs in the browser, you can also host just the **`public`** folder as a
-static site. The app then lives at `/home.html`, `/expenses.html`, `/wallet.html`,
-`/dues.html`, `/settings.html` (open `/home.html` for the home page).
+static site. The app then lives at `/index.html`, `/expenses.html`, `/wallet.html`,
+`/dues.html`, `/settings.html` (open `/index.html` for the home page).
 
 ### Netlify (fastest — no Git needed)
 
