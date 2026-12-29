@@ -218,17 +218,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
   <main class="content">
 
-    <div id="skeleton" aria-hidden="true">
-      <div class="sk" style="height:22px;width:120px;margin:2px 0 12px"></div>
-      <div class="sk" style="height:160px;border-radius:14px;margin-bottom:10px"></div>
-      <div class="card">
-        <div class="sk" style="height:40px;margin-bottom:10px"></div>
-        <div class="sk" style="height:40px;margin-bottom:10px"></div>
-        <div class="sk" style="height:40px"></div>
-      </div>
-    </div>
-
-    <div id="app" hidden>
+    <div id="app">
       <div class="page-title"><h1 id="pTitle">Person</h1><span id="pWhen"></span></div>
 
       <section class="balance" aria-label="Net due">
@@ -647,19 +637,17 @@ $('mcYes').addEventListener('click',function(){
   }
 });
 
-/* ---------- offline page with reload / skeleton ---------- */
+/* ---------- offline page with reload ---------- */
 function net(){$('offline').hidden=navigator.onLine}
 window.addEventListener('online',net);window.addEventListener('offline',net);
 window.addEventListener('load',net);window.addEventListener('focus',net);
 $('oReload').addEventListener('click',function(){location.reload()});
 net();
 
-setTimeout(function(){
-  $('skeleton').style.display='none';
-  $('app').hidden=false;
-},450);
+$('app').hidden=false;
 
 render();
+window.addEventListener('pageshow',render);
 })();
 </script>
 </body>

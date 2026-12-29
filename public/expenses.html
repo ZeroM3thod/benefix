@@ -199,21 +199,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
   <main class="content">
 
-    <div id="skeleton" aria-hidden="true">
-      <div class="sk" style="height:22px;width:120px;margin:2px 0 12px"></div>
-      <div class="card">
-        <div class="sk" style="height:12px;width:60px"></div>
-        <div class="sk" style="height:26px;width:150px;margin-top:10px"></div>
-        <div class="sk" style="height:34px;border-radius:999px;margin-top:14px"></div>
-      </div>
-      <div class="card">
-        <div class="sk" style="height:40px;margin-bottom:10px"></div>
-        <div class="sk" style="height:40px;margin-bottom:10px"></div>
-        <div class="sk" style="height:40px"></div>
-      </div>
-    </div>
-
-    <div id="app" hidden>
+    <div id="app">
       <div class="page-title"><h1>Expenses</h1><span id="pWhen"></span></div>
 
       <section class="card" aria-label="Spending total and filters">
@@ -600,22 +586,20 @@ $('mcYes').addEventListener('click',function(){
   closeSheets();toast('Expense deleted');render();
 });
 
-/* ---------- offline page with reload / skeleton / auto-open ---------- */
+/* ---------- offline page with reload / auto-open ---------- */
 function net(){$('offline').hidden=navigator.onLine}
 window.addEventListener('online',net);window.addEventListener('offline',net);
 window.addEventListener('load',net);window.addEventListener('focus',net);
 $('oReload').addEventListener('click',function(){location.reload()});
 net();
 
-setTimeout(function(){
-  $('skeleton').style.display='none';
-  $('app').hidden=false;
-  var add=new URLSearchParams(location.search).get('add');
-  if(add==='expense')openExpenseSheet(null);
-  if(add)history.replaceState(null,'',location.pathname);
-},450);
+$('app').hidden=false;
+var add=new URLSearchParams(location.search).get('add');
+if(add==='expense')openExpenseSheet(null);
+if(add)history.replaceState(null,'',location.pathname);
 
 render();
+window.addEventListener('pageshow',render);
 })();
 </script>
 </body>

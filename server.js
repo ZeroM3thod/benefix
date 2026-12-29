@@ -2,6 +2,9 @@
    Serves the app from ./public. All user data stays in the browser's
    localStorage; this server holds no data and talks to no database.
 
+   ETag revalidation: unchanged pages answer 304, so navigation is as fast
+   as possible while the browser still always re-checks for updates.
+
    Run:  node server.js      (or: npm start)
    Then open http://localhost:3000                                        */
 "use strict";
@@ -45,19 +48,32 @@ http.createServer(function(req,res){
     res.writeHead(403);res.end("Forbidden");return;
   }
 
-  fs.readFile(file,function(err,buf){
-    if(err){
+  fs.stat(file,function(err,st){
+    if(err||!st.isFile()){
       /* unknown page → back home; missing asset → plain 404 */
       if(path.extname(file)){
         res.writeHead(404,{"Content-Type":"text/plain"});res.end("Not found");return;
       }
       res.writeHead(302,{Location:"/"});res.end();return;
     }
-    res.writeHead(200,{
-      "Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream",
-      "Cache-Control":"no-store"
+
+    /* revalidation: unchanged files answer 304 instantly */
+    var etag='W/"'+st.size+'-'+Number(st.mtimeMs)+'"';
+    if(req.headers["if-none-match"]===etag){
+      res.writeHead(304,{"ETag":etag});res.end();return;
+    }
+
+    fs.readFile(file,function(err2,buf){
+      if(err2){
+        res.writeHead(404,{"Content-Type":"text/plain"});res.end("Not found");return;
+      }
+      res.writeHead(200,{
+        "Content-Type":MIME[path.extname(file).toLowerCase()]||"application/octet-stream",
+        "Cache-Control":"no-cache",
+        "ETag":etag
+      });
+      res.end(buf);
     });
-    res.end(buf);
   });
 }).listen(PORT,function(){
   console.log("Benefix running at http://localhost:"+PORT);
